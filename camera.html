@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Photobooth - Camera</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="camera-body">
+    
+    <div class="camera-wrapper">
+        <!-- Elemen Video Utama -->
+        <video id="video" autoplay playsinline></video>
+        
+        <!-- Menu Pengaturan (Pop-up Tersembunyi) -->
+        <div id="settingsMenu" class="settings-menu" style="display: none;">
+            <button id="switchBtn" class="settings-item-btn">
+                <img src="download (14).jpeg" alt="Putar Kamera" class="icon-img-small"> Ganti Kamera
+            </button>
+        </div>
+        
+        <!-- Kontrol Melayang (Overlay) -->
+        <div class="overlay-controls" id="overlayControls">
+            <!-- Tombol Pengaturan -->
+            <button id="settingsBtn" class="control-btn btn-square">
+                <img src="download.webp" alt="Pengaturan" class="icon-img">
+            </button>
+            
+            <!-- Tombol Tengah (Filter Efek) -->
+            <button id="prevFilterBtn" class="control-btn btn-square">❮</button>
+            <button id="filterNameDisplay" class="control-btn btn-wide">Normal</button>
+            <button id="nextFilterBtn" class="control-btn btn-square">❯</button>
+            
+            <!-- Tombol Kanan (Jepret) -->
+            <button id="captureBtn" class="control-btn btn-square">
+                <img src="485051822383923909.jpeg" alt="Kamera" class="icon-img-capture">
+            </button>
+        </div>
+
+        <!-- Canvas untuk memproses gambar -->
+        <canvas id="canvas" style="display: none;"></canvas>
+
+        <!-- Container Hasil Foto -->
+        <div class="result-container" id="resultContainer" style="display: none;">
+            <img id="photo" alt="Hasil jepretan">
+            <div class="result-actions">
+                <button id="retakeBtn" class="btn-action">Ulangi</button>
+                <a id="downloadBtn" class="btn-action" download="photobooth-hasil.png">⬇️ Download</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kembali ke home (index.html) -->
+    <a href="index.html" class="back-link">⬅️ Kembali ke Halaman Utama</a>
+
+    <!-- Script Kamera dijalankan di sini -->
+    <script src="script.js"></script>
+</body>
+</html>

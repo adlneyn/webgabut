@@ -1,0 +1,264 @@
+/* RESET & BASIC */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Background khusus untuk Halaman Utama */
+body.welcome-body {
+    background-image: url('contoh 1.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* Background gelap khusus untuk halaman kamera */
+body.camera-body {
+    background-color: #1a1a1a;
+}
+
+/* --- STYLES UNTUK WELCOME SCREEN (index.html) --- */
+.welcome-container {
+    text-align: center;
+    padding: 50px;
+    border-radius: 15px;
+}
+
+.welcome-container h1 {
+    font-family: 'Footlight MT Light', 'Footlight MT', serif; 
+    font-size: 3.5rem;
+    color: #007bff; 
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.welcome-container p {
+    font-size: 1.2rem;
+    color: #4b5563;
+    margin-bottom: 30px;
+}
+
+.btn-start {
+    background-color: #007bff; 
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-start:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* --- STYLES UNTUK CAMERA SCREEN (camera.html) --- */
+.camera-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 700px; 
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+video {
+    width: 100%;
+    height: auto;
+    display: block;
+    transform: scaleX(-1); 
+    transition: filter 0.3s ease; 
+}
+
+video.environment {
+    transform: scaleX(1); 
+}
+
+/* KONTROL MELAYANG (OVERLAY) */
+.overlay-controls {
+    position: absolute;
+    bottom: 20px; 
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; 
+    z-index: 10;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.control-btn {
+    background-color: #007bff; 
+    color: white;
+    border: none;
+    border-radius: 6px; 
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: background 0.2s;
+}
+
+.control-btn:hover {
+    background-color: #0056b3;
+}
+
+.btn-square {
+    width: 45px;
+    height: 45px;
+    padding: 0; 
+}
+
+.btn-wide {
+    padding: 0 25px;
+    height: 45px;
+    font-weight: bold;
+    font-size: 1rem;
+    min-width: 120px; 
+}
+
+/* --- STYLE UNTUK ICON GAMBAR --- */
+.icon-img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+.icon-img-capture {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+.icon-img-small {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    filter: invert(1);
+    mix-blend-mode: screen;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* MENU PENGATURAN POP-UP */
+.settings-menu {
+    position: absolute;
+    bottom: 80px; 
+    left: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 15;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-item-btn {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 6px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+.settings-item-btn:hover {
+    background: #007bff;
+}
+
+/* HASIL FOTO */
+.result-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+.result-container img {
+    max-width: 90%;
+    max-height: 70%;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    margin-bottom: 20px;
+}
+
+.result-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-action {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn-action:hover {
+    background: #0056b3;
+}
+
+#retakeBtn {
+    background: #6b7280;
+}
+
+#retakeBtn:hover {
+    background: #4b5563;
+}
+
+.back-link {
+    margin-top: 20px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: #ffffff;
+}
